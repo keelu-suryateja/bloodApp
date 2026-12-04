@@ -79,6 +79,7 @@ export const PostScalarFieldEnum = {
   bloodtype: 'bloodtype',
   issolved: 'issolved',
   phonenumber: 'phonenumber',
+  location: 'location',
   donor: 'donor',
   reciever: 'reciever'
 } as const
@@ -92,7 +93,9 @@ export const UserScalarFieldEnum = {
   username: 'username',
   password: 'password',
   isactive: 'isactive',
-  bloodtype: 'bloodtype'
+  bloodtype: 'bloodtype',
+  location: 'location',
+  available: 'available'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

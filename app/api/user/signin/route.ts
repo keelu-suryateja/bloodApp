@@ -26,10 +26,13 @@ export async function  POST(req:NextRequest)
             return NextResponse.json({"msg":"inputs are not valid"});
            
         }
-        const user=await prisma.user.findUnique({
+        const user=await prisma.user.findFirst({
             where:{
-                email:res.data.email,
-            }
+                email: {
+                    equals: res.data.email.trim(),
+                    mode: "insensitive",
+                },
+            },
         })
         if(!user)
         {
@@ -43,14 +46,14 @@ export async function  POST(req:NextRequest)
         }
        else
        {
-         const token=sign({email:userdata.email},process.env.JWT_PASS!,{expiresIn:"1w"});
+         const token=sign({email:user.email},process.env.JWT_PASS!,{expiresIn:"1w"});
         const response=NextResponse.json({"msg":"successful signin"});
         response.cookies.set("token",token,{httpOnly:true,path: "/",});
         return response;
        }
       
     }
-    catch(e)
+    catch
     {
         return NextResponse.json({"msg":"input error"});
     }

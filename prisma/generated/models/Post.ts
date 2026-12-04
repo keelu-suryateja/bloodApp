@@ -30,6 +30,7 @@ export type PostMinAggregateOutputType = {
   bloodtype: string | null
   issolved: boolean | null
   phonenumber: string | null
+  location: string | null
   donor: string | null
   reciever: string | null
 }
@@ -40,6 +41,7 @@ export type PostMaxAggregateOutputType = {
   bloodtype: string | null
   issolved: boolean | null
   phonenumber: string | null
+  location: string | null
   donor: string | null
   reciever: string | null
 }
@@ -50,6 +52,7 @@ export type PostCountAggregateOutputType = {
   bloodtype: number
   issolved: number
   phonenumber: number
+  location: number
   donor: number
   reciever: number
   _all: number
@@ -62,6 +65,7 @@ export type PostMinAggregateInputType = {
   bloodtype?: true
   issolved?: true
   phonenumber?: true
+  location?: true
   donor?: true
   reciever?: true
 }
@@ -72,6 +76,7 @@ export type PostMaxAggregateInputType = {
   bloodtype?: true
   issolved?: true
   phonenumber?: true
+  location?: true
   donor?: true
   reciever?: true
 }
@@ -82,6 +87,7 @@ export type PostCountAggregateInputType = {
   bloodtype?: true
   issolved?: true
   phonenumber?: true
+  location?: true
   donor?: true
   reciever?: true
   _all?: true
@@ -165,6 +171,7 @@ export type PostGroupByOutputType = {
   bloodtype: string
   issolved: boolean
   phonenumber: string
+  location: string
   donor: string
   reciever: string
   _count: PostCountAggregateOutputType | null
@@ -196,6 +203,7 @@ export type PostWhereInput = {
   bloodtype?: Prisma.StringFilter<"Post"> | string
   issolved?: Prisma.BoolFilter<"Post"> | boolean
   phonenumber?: Prisma.StringFilter<"Post"> | string
+  location?: Prisma.StringFilter<"Post"> | string
   donor?: Prisma.StringFilter<"Post"> | string
   reciever?: Prisma.StringFilter<"Post"> | string
   User?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -208,6 +216,7 @@ export type PostOrderByWithRelationInput = {
   bloodtype?: Prisma.SortOrder
   issolved?: Prisma.SortOrder
   phonenumber?: Prisma.SortOrder
+  location?: Prisma.SortOrder
   donor?: Prisma.SortOrder
   reciever?: Prisma.SortOrder
   User?: Prisma.UserOrderByWithRelationInput
@@ -223,6 +232,7 @@ export type PostWhereUniqueInput = Prisma.AtLeast<{
   bloodtype?: Prisma.StringFilter<"Post"> | string
   issolved?: Prisma.BoolFilter<"Post"> | boolean
   phonenumber?: Prisma.StringFilter<"Post"> | string
+  location?: Prisma.StringFilter<"Post"> | string
   donor?: Prisma.StringFilter<"Post"> | string
   reciever?: Prisma.StringFilter<"Post"> | string
   User?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -235,6 +245,7 @@ export type PostOrderByWithAggregationInput = {
   bloodtype?: Prisma.SortOrder
   issolved?: Prisma.SortOrder
   phonenumber?: Prisma.SortOrder
+  location?: Prisma.SortOrder
   donor?: Prisma.SortOrder
   reciever?: Prisma.SortOrder
   _count?: Prisma.PostCountOrderByAggregateInput
@@ -251,6 +262,7 @@ export type PostScalarWhereWithAggregatesInput = {
   bloodtype?: Prisma.StringWithAggregatesFilter<"Post"> | string
   issolved?: Prisma.BoolWithAggregatesFilter<"Post"> | boolean
   phonenumber?: Prisma.StringWithAggregatesFilter<"Post"> | string
+  location?: Prisma.StringWithAggregatesFilter<"Post"> | string
   donor?: Prisma.StringWithAggregatesFilter<"Post"> | string
   reciever?: Prisma.StringWithAggregatesFilter<"Post"> | string
 }
@@ -260,6 +272,7 @@ export type PostCreateInput = {
   bloodtype: string
   issolved?: boolean
   phonenumber: string
+  location: string
   donor?: string
   reciever: string
   User: Prisma.UserCreateNestedOneWithoutPostInput
@@ -272,6 +285,7 @@ export type PostUncheckedCreateInput = {
   bloodtype: string
   issolved?: boolean
   phonenumber: string
+  location: string
   donor?: string
   reciever: string
   Interaction?: Prisma.InteractionUncheckedCreateNestedManyWithoutPostInput
@@ -282,6 +296,7 @@ export type PostUpdateInput = {
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
   issolved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   phonenumber?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
   donor?: Prisma.StringFieldUpdateOperationsInput | string
   reciever?: Prisma.StringFieldUpdateOperationsInput | string
   User?: Prisma.UserUpdateOneRequiredWithoutPostNestedInput
@@ -294,6 +309,7 @@ export type PostUncheckedUpdateInput = {
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
   issolved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   phonenumber?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
   donor?: Prisma.StringFieldUpdateOperationsInput | string
   reciever?: Prisma.StringFieldUpdateOperationsInput | string
   Interaction?: Prisma.InteractionUncheckedUpdateManyWithoutPostNestedInput
@@ -305,6 +321,7 @@ export type PostCreateManyInput = {
   bloodtype: string
   issolved?: boolean
   phonenumber: string
+  location: string
   donor?: string
   reciever: string
 }
@@ -314,6 +331,7 @@ export type PostUpdateManyMutationInput = {
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
   issolved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   phonenumber?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
   donor?: Prisma.StringFieldUpdateOperationsInput | string
   reciever?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -324,6 +342,7 @@ export type PostUncheckedUpdateManyInput = {
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
   issolved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   phonenumber?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
   donor?: Prisma.StringFieldUpdateOperationsInput | string
   reciever?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -334,6 +353,7 @@ export type PostCountOrderByAggregateInput = {
   bloodtype?: Prisma.SortOrder
   issolved?: Prisma.SortOrder
   phonenumber?: Prisma.SortOrder
+  location?: Prisma.SortOrder
   donor?: Prisma.SortOrder
   reciever?: Prisma.SortOrder
 }
@@ -344,6 +364,7 @@ export type PostMaxOrderByAggregateInput = {
   bloodtype?: Prisma.SortOrder
   issolved?: Prisma.SortOrder
   phonenumber?: Prisma.SortOrder
+  location?: Prisma.SortOrder
   donor?: Prisma.SortOrder
   reciever?: Prisma.SortOrder
 }
@@ -354,6 +375,7 @@ export type PostMinOrderByAggregateInput = {
   bloodtype?: Prisma.SortOrder
   issolved?: Prisma.SortOrder
   phonenumber?: Prisma.SortOrder
+  location?: Prisma.SortOrder
   donor?: Prisma.SortOrder
   reciever?: Prisma.SortOrder
 }
@@ -442,6 +464,7 @@ export type PostCreateWithoutUserInput = {
   bloodtype: string
   issolved?: boolean
   phonenumber: string
+  location: string
   donor?: string
   reciever: string
   Interaction?: Prisma.InteractionCreateNestedManyWithoutPostInput
@@ -452,6 +475,7 @@ export type PostUncheckedCreateWithoutUserInput = {
   bloodtype: string
   issolved?: boolean
   phonenumber: string
+  location: string
   donor?: string
   reciever: string
   Interaction?: Prisma.InteractionUncheckedCreateNestedManyWithoutPostInput
@@ -492,6 +516,7 @@ export type PostScalarWhereInput = {
   bloodtype?: Prisma.StringFilter<"Post"> | string
   issolved?: Prisma.BoolFilter<"Post"> | boolean
   phonenumber?: Prisma.StringFilter<"Post"> | string
+  location?: Prisma.StringFilter<"Post"> | string
   donor?: Prisma.StringFilter<"Post"> | string
   reciever?: Prisma.StringFilter<"Post"> | string
 }
@@ -501,6 +526,7 @@ export type PostCreateWithoutInteractionInput = {
   bloodtype: string
   issolved?: boolean
   phonenumber: string
+  location: string
   donor?: string
   reciever: string
   User: Prisma.UserCreateNestedOneWithoutPostInput
@@ -512,6 +538,7 @@ export type PostUncheckedCreateWithoutInteractionInput = {
   bloodtype: string
   issolved?: boolean
   phonenumber: string
+  location: string
   donor?: string
   reciever: string
 }
@@ -537,6 +564,7 @@ export type PostUpdateWithoutInteractionInput = {
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
   issolved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   phonenumber?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
   donor?: Prisma.StringFieldUpdateOperationsInput | string
   reciever?: Prisma.StringFieldUpdateOperationsInput | string
   User?: Prisma.UserUpdateOneRequiredWithoutPostNestedInput
@@ -548,6 +576,7 @@ export type PostUncheckedUpdateWithoutInteractionInput = {
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
   issolved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   phonenumber?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
   donor?: Prisma.StringFieldUpdateOperationsInput | string
   reciever?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -557,6 +586,7 @@ export type PostCreateManyUserInput = {
   bloodtype: string
   issolved?: boolean
   phonenumber: string
+  location: string
   donor?: string
   reciever: string
 }
@@ -566,6 +596,7 @@ export type PostUpdateWithoutUserInput = {
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
   issolved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   phonenumber?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
   donor?: Prisma.StringFieldUpdateOperationsInput | string
   reciever?: Prisma.StringFieldUpdateOperationsInput | string
   Interaction?: Prisma.InteractionUpdateManyWithoutPostNestedInput
@@ -576,6 +607,7 @@ export type PostUncheckedUpdateWithoutUserInput = {
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
   issolved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   phonenumber?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
   donor?: Prisma.StringFieldUpdateOperationsInput | string
   reciever?: Prisma.StringFieldUpdateOperationsInput | string
   Interaction?: Prisma.InteractionUncheckedUpdateManyWithoutPostNestedInput
@@ -586,6 +618,7 @@ export type PostUncheckedUpdateManyWithoutUserInput = {
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
   issolved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   phonenumber?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
   donor?: Prisma.StringFieldUpdateOperationsInput | string
   reciever?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -627,6 +660,7 @@ export type PostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   bloodtype?: boolean
   issolved?: boolean
   phonenumber?: boolean
+  location?: boolean
   donor?: boolean
   reciever?: boolean
   User?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -640,6 +674,7 @@ export type PostSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   bloodtype?: boolean
   issolved?: boolean
   phonenumber?: boolean
+  location?: boolean
   donor?: boolean
   reciever?: boolean
   User?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -651,6 +686,7 @@ export type PostSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   bloodtype?: boolean
   issolved?: boolean
   phonenumber?: boolean
+  location?: boolean
   donor?: boolean
   reciever?: boolean
   User?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -662,11 +698,12 @@ export type PostSelectScalar = {
   bloodtype?: boolean
   issolved?: boolean
   phonenumber?: boolean
+  location?: boolean
   donor?: boolean
   reciever?: boolean
 }
 
-export type PostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requestedBY" | "bloodtype" | "issolved" | "phonenumber" | "donor" | "reciever", ExtArgs["result"]["post"]>
+export type PostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requestedBY" | "bloodtype" | "issolved" | "phonenumber" | "location" | "donor" | "reciever", ExtArgs["result"]["post"]>
 export type PostInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   User?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   Interaction?: boolean | Prisma.Post$InteractionArgs<ExtArgs>
@@ -691,6 +728,7 @@ export type $PostPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     bloodtype: string
     issolved: boolean
     phonenumber: string
+    location: string
     donor: string
     reciever: string
   }, ExtArgs["result"]["post"]>
@@ -1123,6 +1161,7 @@ export interface PostFieldRefs {
   readonly bloodtype: Prisma.FieldRef<"Post", 'String'>
   readonly issolved: Prisma.FieldRef<"Post", 'Boolean'>
   readonly phonenumber: Prisma.FieldRef<"Post", 'String'>
+  readonly location: Prisma.FieldRef<"Post", 'String'>
   readonly donor: Prisma.FieldRef<"Post", 'String'>
   readonly reciever: Prisma.FieldRef<"Post", 'String'>
 }

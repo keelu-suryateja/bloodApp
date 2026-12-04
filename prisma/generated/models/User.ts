@@ -31,6 +31,8 @@ export type UserMinAggregateOutputType = {
   password: string | null
   isactive: boolean | null
   bloodtype: string | null
+  location: string | null
+  available: boolean | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -40,6 +42,8 @@ export type UserMaxAggregateOutputType = {
   password: string | null
   isactive: boolean | null
   bloodtype: string | null
+  location: string | null
+  available: boolean | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -49,6 +53,8 @@ export type UserCountAggregateOutputType = {
   password: number
   isactive: number
   bloodtype: number
+  location: number
+  available: number
   _all: number
 }
 
@@ -60,6 +66,8 @@ export type UserMinAggregateInputType = {
   password?: true
   isactive?: true
   bloodtype?: true
+  location?: true
+  available?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -69,6 +77,8 @@ export type UserMaxAggregateInputType = {
   password?: true
   isactive?: true
   bloodtype?: true
+  location?: true
+  available?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -78,6 +88,8 @@ export type UserCountAggregateInputType = {
   password?: true
   isactive?: true
   bloodtype?: true
+  location?: true
+  available?: true
   _all?: true
 }
 
@@ -160,6 +172,8 @@ export type UserGroupByOutputType = {
   password: string
   isactive: boolean
   bloodtype: string
+  location: string
+  available: boolean
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -190,6 +204,8 @@ export type UserWhereInput = {
   password?: Prisma.StringFilter<"User"> | string
   isactive?: Prisma.BoolFilter<"User"> | boolean
   bloodtype?: Prisma.StringFilter<"User"> | string
+  location?: Prisma.StringFilter<"User"> | string
+  available?: Prisma.BoolFilter<"User"> | boolean
   Post?: Prisma.PostListRelationFilter
   Interactions?: Prisma.InteractionListRelationFilter
 }
@@ -201,6 +217,8 @@ export type UserOrderByWithRelationInput = {
   password?: Prisma.SortOrder
   isactive?: Prisma.SortOrder
   bloodtype?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  available?: Prisma.SortOrder
   Post?: Prisma.PostOrderByRelationAggregateInput
   Interactions?: Prisma.InteractionOrderByRelationAggregateInput
 }
@@ -215,6 +233,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   password?: Prisma.StringFilter<"User"> | string
   isactive?: Prisma.BoolFilter<"User"> | boolean
   bloodtype?: Prisma.StringFilter<"User"> | string
+  location?: Prisma.StringFilter<"User"> | string
+  available?: Prisma.BoolFilter<"User"> | boolean
   Post?: Prisma.PostListRelationFilter
   Interactions?: Prisma.InteractionListRelationFilter
 }, "id" | "email">
@@ -226,6 +246,8 @@ export type UserOrderByWithAggregationInput = {
   password?: Prisma.SortOrder
   isactive?: Prisma.SortOrder
   bloodtype?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  available?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -241,6 +263,8 @@ export type UserScalarWhereWithAggregatesInput = {
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
   isactive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   bloodtype?: Prisma.StringWithAggregatesFilter<"User"> | string
+  location?: Prisma.StringWithAggregatesFilter<"User"> | string
+  available?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
 }
 
 export type UserCreateInput = {
@@ -250,6 +274,8 @@ export type UserCreateInput = {
   password: string
   isactive?: boolean
   bloodtype: string
+  location: string
+  available?: boolean
   Post?: Prisma.PostCreateNestedManyWithoutUserInput
   Interactions?: Prisma.InteractionCreateNestedManyWithoutUserInput
 }
@@ -261,6 +287,8 @@ export type UserUncheckedCreateInput = {
   password: string
   isactive?: boolean
   bloodtype: string
+  location: string
+  available?: boolean
   Post?: Prisma.PostUncheckedCreateNestedManyWithoutUserInput
   Interactions?: Prisma.InteractionUncheckedCreateNestedManyWithoutUserInput
 }
@@ -272,6 +300,8 @@ export type UserUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   isactive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   Post?: Prisma.PostUpdateManyWithoutUserNestedInput
   Interactions?: Prisma.InteractionUpdateManyWithoutUserNestedInput
 }
@@ -283,6 +313,8 @@ export type UserUncheckedUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   isactive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   Post?: Prisma.PostUncheckedUpdateManyWithoutUserNestedInput
   Interactions?: Prisma.InteractionUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -294,6 +326,8 @@ export type UserCreateManyInput = {
   password: string
   isactive?: boolean
   bloodtype: string
+  location: string
+  available?: boolean
 }
 
 export type UserUpdateManyMutationInput = {
@@ -303,6 +337,8 @@ export type UserUpdateManyMutationInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   isactive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -312,6 +348,8 @@ export type UserUncheckedUpdateManyInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   isactive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UserScalarRelationFilter = {
@@ -326,6 +364,8 @@ export type UserCountOrderByAggregateInput = {
   password?: Prisma.SortOrder
   isactive?: Prisma.SortOrder
   bloodtype?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  available?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -335,6 +375,8 @@ export type UserMaxOrderByAggregateInput = {
   password?: Prisma.SortOrder
   isactive?: Prisma.SortOrder
   bloodtype?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  available?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -344,6 +386,8 @@ export type UserMinOrderByAggregateInput = {
   password?: Prisma.SortOrder
   isactive?: Prisma.SortOrder
   bloodtype?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  available?: Prisma.SortOrder
 }
 
 export type UserCreateNestedOneWithoutPostInput = {
@@ -381,6 +425,8 @@ export type UserCreateWithoutPostInput = {
   password: string
   isactive?: boolean
   bloodtype: string
+  location: string
+  available?: boolean
   Interactions?: Prisma.InteractionCreateNestedManyWithoutUserInput
 }
 
@@ -391,6 +437,8 @@ export type UserUncheckedCreateWithoutPostInput = {
   password: string
   isactive?: boolean
   bloodtype: string
+  location: string
+  available?: boolean
   Interactions?: Prisma.InteractionUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -417,6 +465,8 @@ export type UserUpdateWithoutPostInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   isactive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   Interactions?: Prisma.InteractionUpdateManyWithoutUserNestedInput
 }
 
@@ -427,6 +477,8 @@ export type UserUncheckedUpdateWithoutPostInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   isactive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   Interactions?: Prisma.InteractionUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -437,6 +489,8 @@ export type UserCreateWithoutInteractionsInput = {
   password: string
   isactive?: boolean
   bloodtype: string
+  location: string
+  available?: boolean
   Post?: Prisma.PostCreateNestedManyWithoutUserInput
 }
 
@@ -447,6 +501,8 @@ export type UserUncheckedCreateWithoutInteractionsInput = {
   password: string
   isactive?: boolean
   bloodtype: string
+  location: string
+  available?: boolean
   Post?: Prisma.PostUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -473,6 +529,8 @@ export type UserUpdateWithoutInteractionsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   isactive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   Post?: Prisma.PostUpdateManyWithoutUserNestedInput
 }
 
@@ -483,6 +541,8 @@ export type UserUncheckedUpdateWithoutInteractionsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   isactive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bloodtype?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   Post?: Prisma.PostUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -533,6 +593,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   password?: boolean
   isactive?: boolean
   bloodtype?: boolean
+  location?: boolean
+  available?: boolean
   Post?: boolean | Prisma.User$PostArgs<ExtArgs>
   Interactions?: boolean | Prisma.User$InteractionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -545,6 +607,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   isactive?: boolean
   bloodtype?: boolean
+  location?: boolean
+  available?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -554,6 +618,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   isactive?: boolean
   bloodtype?: boolean
+  location?: boolean
+  available?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -563,9 +629,11 @@ export type UserSelectScalar = {
   password?: boolean
   isactive?: boolean
   bloodtype?: boolean
+  location?: boolean
+  available?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "password" | "isactive" | "bloodtype", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "password" | "isactive" | "bloodtype" | "location" | "available", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Post?: boolean | Prisma.User$PostArgs<ExtArgs>
   Interactions?: boolean | Prisma.User$InteractionsArgs<ExtArgs>
@@ -587,6 +655,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     password: string
     isactive: boolean
     bloodtype: string
+    location: string
+    available: boolean
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1018,6 +1088,8 @@ export interface UserFieldRefs {
   readonly password: Prisma.FieldRef<"User", 'String'>
   readonly isactive: Prisma.FieldRef<"User", 'Boolean'>
   readonly bloodtype: Prisma.FieldRef<"User", 'String'>
+  readonly location: Prisma.FieldRef<"User", 'String'>
+  readonly available: Prisma.FieldRef<"User", 'Boolean'>
 }
     
 

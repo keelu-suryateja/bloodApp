@@ -4,6 +4,8 @@ import axios from "axios";
 import * as z from "zod";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Topbar from "../components/topbar";
+import { LoadingMark } from "../components/loading-screen";
 
 export default function RequestPage() {
   enum BLOOD {
@@ -18,6 +20,7 @@ export default function RequestPage() {
   }
 
   const [blood, setBlood] = useState("");
+  const [location, setLocation] = useState("");
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -28,18 +31,20 @@ export default function RequestPage() {
     const schema = z.object({
       bloodtype: z.nativeEnum(BLOOD),
       mobile: z.string().min(10),
+      location: z.string().min(1),
     });
 
-    const result = schema.safeParse({ bloodtype: blood, mobile: phone });
+    const result = schema.safeParse({ bloodtype: blood, mobile: phone, location });
     if (!result.success) {
       setLoading(false);
-      return toast.error("Enter valid inputs (example B+/AB+)", { duration: 3000 });
+      return toast.error("Enter valid inputs: blood type (e.g., B+/AB-), location, and mobile number required",{duration:3000});
     }
 
     try {
       const res = await axios.post("/api/user/request", {
         bloodtype: blood,
         mobile: phone,
+        location,
       });
 
       if (res.data.msg === "Done") {
@@ -48,74 +53,62 @@ export default function RequestPage() {
           { duration: 8000 }
         );
         setTimeout(() => router.push("/home"), 4000);
-      } else if (res.data.msg === "input error") {
+      } else if (res.data.msg === "Input errors") {
         toast.error("Enter valid inputs. Blood type (example B+/AB-)", { duration: 4000 });
       } else {
         toast.error("Try again after sometime (1 min)");
       }
     } catch (err) {
+      if (axios.isAxiosError(err) && err.response?.status === 401) {
+        router.push("/signin");
+        return;
+      }
+
       toast.error("Server error, please retry.");
     } finally {
       setLoading(false);
     }
   }
 
-  const style = "w-full rounded-xl m-2 p-3 hover:shadow-lg";
-
   return (
-    <>
+    <div className="min-h-screen">
+      <Topbar />
       <Toaster />
-      <div className="w-96 mt-20 m-auto border-2 border-gray-200 p-8 font-serif shadow-lg rounded-xl font-medium">
-        <input
-          className={style}
-          onChange={(e) => setBlood(e.target.value)}
-          placeholder="Blood type"
-          type="text"
-        />
-        <input
-          className={style}
-          onChange={(e) => setPhone(e.target.value)}
-          placeholder="Mobile number"
-          type="text"
-        />
+      <main className="auth-page">
+        <section className="auth-card">
+          <p className="auth-eyebrow">Request support</p>
+          <h2 className="auth-title">Find a blood donor</h2>
+          <p className="auth-description">Share a few details so nearby donors can respond to your request.</p>
 
-        <div className="w-2/3 m-2 rounded-xl text-center ml-15">
+          <label className="form-field mt-7">
+            <span className="form-label">Blood type</span>
+            <input className="form-control" onChange={(e) => setBlood(e.target.value)} placeholder="For example, O+ or AB-" />
+          </label>
+          <label className="form-field">
+            <span className="form-label">Location</span>
+            <input className="form-control" onChange={(e) => setLocation(e.target.value)} placeholder="City or area" autoComplete="address-level2" />
+          </label>
+          <label className="form-field">
+            <span className="form-label">Mobile number</span>
+            <input className="form-control" onChange={(e) => setPhone(e.target.value)} placeholder="Your contact number" type="tel" autoComplete="tel" />
+          </label>
+
           <button
-            className="bg-red-600 w-full text-white rounded-xl hover:bg-red-500 hover:scale-105 hover:shadow-lg transition duration-300 p-3 flex items-center justify-center"
+            className="primary-action mt-6 w-full"
             onClick={handlerequest}
             disabled={loading}
           >
             {loading ? (
               <>
-                {/* Spinner */}
-                <svg
-                  className="animate-spin h-5 w-5 mr-2 text-white"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  ></circle>
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-                  ></path>
-                </svg>
-                Loading...
+                <LoadingMark className="mr-2 h-5 w-5" />
+                Sending your request…
               </>
             ) : (
-              "Submit"
+              "Submit request"
             )}
           </button>
-        </div>
-      </div>
-    </>
+        </section>
+      </main>
+    </div>
   );
 }

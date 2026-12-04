@@ -30,11 +30,18 @@ export default  function Inactivebutton({props}:{props:{"email":string,"call":st
             toast.error("Try again later")
         }
     }
-    return <>
-    <Toaster></Toaster>
-    {
-        props.call==="active"?<button onClick={activehandler} className="  bg-gray-900 p-1  shadow-lg text-white w-2/4   transition duration:400 hover:bg-Green-500 hover:shadow-lg hover:scale-110" >active</button>:<button onClick={inactivehandler} className="  bg-gray-900 p-1  shadow-lg text-white w-2/4   transition duration:400 hover:bg-red-500 hover:shadow-lg hover:scale-110" > Not active</button>
-    }
-
-     </>
+    return (
+      <>
+        <Toaster />
+        {props.call === "active" ? (
+          <button type="button" onClick={activehandler} className="secondary-action w-full sm:flex-1">
+            Set available
+          </button>
+        ) : (
+          <button type="button" onClick={inactivehandler} className="secondary-action w-full sm:flex-1">
+            Set unavailable
+          </button>
+        )}
+      </>
+    );
 }

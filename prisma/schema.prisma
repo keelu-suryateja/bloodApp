@@ -5,7 +5,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-
 }
 
 model Post {
@@ -14,6 +13,7 @@ model Post {
   bloodtype   String
   issolved    Boolean @default(false)
   phonenumber String
+  location    String
   donor       String  @default("Anonymous")
   reciever    String  
   User        User    @relation(fields: [requestedBY], references: [id])
@@ -27,6 +27,8 @@ model User {
   password  String
   isactive  Boolean @default(true)
   bloodtype String
+  location  String
+  available Boolean @default(true)
   Post      Post[]
   Interactions Interaction[]
 

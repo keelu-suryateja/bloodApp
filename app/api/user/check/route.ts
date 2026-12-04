@@ -1,16 +1,27 @@
 import prisma from "@/db";
 import { NextResponse } from "next/server";
+import * as z from "zod";
+
+const emailSchema = z.object({
+  email: z.string().email(),
+});
 
 export async function POST(req: Request) {
-  const { email } = await req.json();
+  try {
+    const parsed = emailSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json({ msg: "Invalid email" }, { status: 400 });
+    }
 
-  const existingUser = await prisma.user.findUnique({
-    where: { email },
-  });
+    const email = parsed.data.email.trim().toLowerCase();
+    const existingUser = await prisma.user.findFirst({
+      where: { email: { equals: email, mode: "insensitive" } },
+      select: { id: true },
+    });
 
-  if (existingUser) {
-    return NextResponse.json({ exists: true });
-  } else {
-    return NextResponse.json({ exists: false });
+    return NextResponse.json({ exists: Boolean(existingUser) });
+  } catch (error) {
+    console.error("Email availability check failed", error);
+    return NextResponse.json({ msg: "Server error" }, { status: 500 });
   }
 }

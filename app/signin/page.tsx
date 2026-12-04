@@ -4,12 +4,15 @@ import axios from "axios";
 import { useState } from "react";
 import toast,{ Toaster } from "react-hot-toast";
 import { useRouter } from 'next/navigation'
+import { LoadingMark } from "../components/loading-screen";
 export default  function Home() {
     const router = useRouter();
   const [email,setemail]=useState("");
   const [password,setpassword]=useState("");
+    const [loading,setLoading]=useState(false);
    async function userSignin    ()
    {
+        setLoading(true);
       try{
         const res=await axios.post("/api/user/signin",{
         "email":email,
@@ -33,36 +36,50 @@ export default  function Home() {
       toast.success("Welcome back");
       router.push("../home");
     }
-      }catch(e)
+      }catch
       {
         toast.error("check the inputs");
-      
+      } finally {
+        setLoading(false);
       }
    }
 
-   const style="w-full rounded-xl m-2 p-3 hover:shadow-lg" 
   return (
-    < div >
-         <Topbar></Topbar>
-        <div  className="w-96 mt-20   m-auto border-2 border-gray-200 p-8 font-serif shadow-lg rounded-xl font-medium ">
-        
-        
-        <input   className={style} onChange={(e)=>{setemail(e.target.value)}}  placeholder="email" type="text" name="" id="" /> <br />
-        <input  className={style} onChange={(e)=>{setpassword(e.target.value)}}  placeholder="password" type="text" name="" id="" /> <br />
-       
-        <div className="w-2/3 m-2 rounded-xl text-center  ml-15"> <button className="bg-mist-900 w-full text-white  rounded-xl hover:bg-red-500 hover:text-white
-              hover:scale-105 hover:shadow-lg
-              transition duration-300 p-3 " onClick={userSignin}> submit </button>
-              </div>
-        <div className="flex gap-3  p-4 mt-6 ">
-          <p className="">Don't have an account!</p>
-          <button className="  hover:shadow-lg hover:scale-105 hover:bg-red-500 hover:text-white transition duration-400  text-gray rounded-lg w-1/3 " onClick={()=>{router.push('/signup')}}>  signup</button>
-        </div>
-      </div>
-       
-     
-        <Toaster/>
-      </div>
-  
+    <div className="min-h-screen">
+      <Topbar />
+      <main className="auth-page">
+        <section className="auth-card">
+          <p className="auth-eyebrow">Welcome back</p>
+          <h2 className="auth-title">Sign in to BloodApp</h2>
+          <p className="auth-description">Find your community and continue making a difference.</p>
+
+          <label className="form-field mt-7">
+            <span className="form-label">Email address</span>
+            <input className="form-control" onChange={(e)=>setemail(e.target.value)} placeholder="you@example.com" type="email" autoComplete="email" />
+          </label>
+          <label className="form-field">
+            <span className="form-label">Password</span>
+            <input className="form-control" onChange={(e)=>setpassword(e.target.value)} placeholder="Your password" type="password" autoComplete="current-password" />
+          </label>
+
+          <button className="primary-action mt-6 w-full" onClick={userSignin} disabled={loading}>
+            {loading ? (
+              <>
+                <LoadingMark className="mr-2 h-5 w-5" />
+                Signing in…
+              </>
+            ) : (
+              "Sign in"
+            )}
+          </button>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-5 text-sm text-slate-600">
+            <p>New to BloodApp?</p>
+            <button className="font-bold text-rose-700 hover:text-rose-900" onClick={()=>router.push('/signup')}>Create an account</button>
+          </div>
+        </section>
+      </main>
+      <Toaster />
+    </div>
   );
 }

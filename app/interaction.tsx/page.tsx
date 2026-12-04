@@ -31,13 +31,20 @@ export default function Interactionbutton(props:interaction){
             toast.success("Thankyou for the response");
         }
     }
+    const accept = props.status === "Accept";
+
     return (
         <div>
-            <Toaster></Toaster>
-             <div onClick={()=>{
-                {props.status==="Accept"? acceptstatus():rejectstatus()
-
-             }} }className=" hover:hover:bg-red-400 transtion duration-300 shadow-lg hover:scale-110 bg-gray-900 p-2 rounded-xl text-whitecenter"><button  disabled={false} className=" text-white   "> {props.status}</button></div>
+            <Toaster />
+            <button
+                type="button"
+                onClick={() => accept ? void acceptstatus() : void rejectstatus()}
+                className={accept
+                    ? "primary-action min-w-24"
+                    : "secondary-action min-w-24"}
+            >
+                {props.status}
+            </button>
         </div>
     );
 }

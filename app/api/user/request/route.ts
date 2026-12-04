@@ -1,76 +1,74 @@
 import prisma from "@/db";
-import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { NextRequest, NextResponse } from "next/server";
 import { verify } from "jsonwebtoken";
-import * as z from "zod"; 
-export  async function POST(req:NextRequest){
+import * as z from "zod";
 
-    const cookieStore=cookies()
-    const token=( await cookieStore).get("token")?.value;
-    enum blood{
-            A_Positive = "A+",
-            A_Negative = "A-",
-            B_Positive = "B+",
-            B_Negative = "B-",
-            AB_Positive = "AB+",
-            AB_Negative = "AB-",
-            O_Positive = "O+",
-            O_Negative = "O-"
-            }
-    const data:{"bloodtype":blood,"mobile":string}=await req.json();
-    if(!data || !data.mobile || !data.bloodtype)
-    {
-        return NextResponse.json({"msg":"Input errors"})
+const requestSchema = z.object({
+  bloodtype: z.enum(["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]),
+  mobile: z.string().trim().min(10),
+  location: z.string().trim().min(1),
+});
+
+export async function POST(req: NextRequest) {
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ msg: "Input errors" }, { status: 400 });
+  }
+
+  const parsed = requestSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ msg: "Input errors" }, { status: 400 });
+  }
+
+  const token = (await cookies()).get("token")?.value;
+  if (!token) {
+    return NextResponse.json({ msg: "Authentication required" }, { status: 401 });
+  }
+
+  const secret = process.env.JWT_PASS;
+  if (!secret) {
+    return NextResponse.json({ msg: "Authentication is not configured" }, { status: 500 });
+  }
+
+  let email: string;
+  try {
+    const decoded = verify(token, secret);
+    if (typeof decoded === "string" || typeof decoded.email !== "string") {
+      return NextResponse.json({ msg: "Invalid authentication token" }, { status: 401 });
+    }
+    email = decoded.email;
+  } catch {
+    return NextResponse.json({ msg: "Invalid authentication token" }, { status: 401 });
+  }
+
+  try {
+    const user = await prisma.user.findUnique({
+      where: { email },
+      select: { id: true, username: true },
+    });
+
+    if (!user) {
+      return NextResponse.json({ msg: "User not found" }, { status: 401 });
     }
 
-    const schema=z.object({
-        bloodtype:z.string(),
-        mobile:z.string().min(10)
-    })
-    const result= await schema.safeParse(data);
-    if(!result.success)
-    {
-        return NextResponse.json({"msg":"input error"});
-    }
-    if(!token)
-    {
-         return NextResponse.redirect(new URL("/signin", req.url));
-    }
+    await prisma.post.create({
+      data: {
+        requestedBY: user.id,
+        bloodtype: parsed.data.bloodtype,
+        issolved: false,
+        reciever: user.username,
+        donor: "none",
+        phonenumber: parsed.data.mobile,
+        location: parsed.data.location,
+      },
+    });
 
-    const decoded=verify(token,process.env.JWT_PASS!) as {email:string}
-    const recievername=await prisma.user.findUnique({
-        where:{email:decoded.email},
-        select:{username:true}
-    }) as {username:string}
-    try{
-
-        const user=await prisma.user.findUnique({
-        where:{email:decoded.email}
-    })
-
-    if(user==null)
-    {
-        redirect('/signin')
-    }
-  
-    const res=await prisma.post.create({
-        data:{
-            requestedBY:user.id,
-            bloodtype:data.bloodtype,
-            issolved:false,
-            reciever:recievername.username,
-            donor:"none",
-            
-            phonenumber:data.mobile
-        }
-
-    })
-   
-    return NextResponse.json({"msg":"Done"});
-    }
-    catch(e)
-    {
-        redirect("/profile")
-    }
+    return NextResponse.json({ msg: "Done" });
+  } catch (error) {
+    console.error("Failed to create blood request:", error);
+    return NextResponse.json({ msg: "Unable to create request" }, { status: 500 });
+  }
 }

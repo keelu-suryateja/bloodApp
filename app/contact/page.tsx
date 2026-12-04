@@ -3,7 +3,7 @@ import { verify } from "jsonwebtoken"
 import { redirect } from "next/navigation"
 import { cookies } from "next/headers"
 import Topbar from "../components/topbar"
-import { SendUpdate } from "../mail/nodemailer"
+import type { InteractionGetPayload } from "@/prisma/generated/models/Interaction";
 export default async function Contactinfo(){
     
     const cookiesStore=cookies()
@@ -35,17 +35,35 @@ export default async function Contactinfo(){
         
     })
     
-    return < div >
-    <Topbar></Topbar>
-    
-    <div >
-      <h1 className=" font-serif text-middle sm:font-serif text-2xl mt-5 mb-10 ml-5 font-bold mt">Thankyou for the acceptence of donation 🙌🙌🙌 </h1>   
-        {data.map(interaction => (
-        <div  className=" w-96 p-8 sm:border-1 sm:w-128  sm:ml-10 mt-5 rounded-lg sm:p-4 bg-slate-100 shadow-lg font-serif  text-xl mb-10 " key={interaction.id}>
-          <h2>Phone number: {interaction.Post.phonenumber}</h2>
-          <h2>Receiver name: {interaction.Post.reciever}</h2>
-        </div>
-      ))}
-    </div>
-    </div>
+    return (
+      <div className="min-h-screen">
+        <Topbar />
+        <main className="content-wrap">
+          <div className="mb-8">
+            <p className="auth-eyebrow">Donation contacts</p>
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Thank you for stepping up</h1>
+            <p className="mt-2 text-slate-500">Contact details for the requests you accepted.</p>
+          </div>
+          {data.length > 0 ? (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {data.map((interaction: InteractionGetPayload<{ include: { Post: true } }>) => (
+                <article className="surface-card p-6" key={interaction.id}>
+                  <p className="text-xs font-bold uppercase tracking-wide text-rose-700">Accepted request</p>
+                  <h2 className="mt-2 text-xl font-bold text-slate-900">{interaction.Post.reciever}</h2>
+                  <div className="mt-5 space-y-3 border-t border-slate-100 pt-4 text-sm">
+                    <p><span className="font-semibold text-slate-500">Phone</span><span className="ml-3 text-slate-800">{interaction.Post.phonenumber}</span></p>
+                    <p><span className="font-semibold text-slate-500">Location</span><span className="ml-3 text-slate-800">{interaction.Post.location}</span></p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="surface-card px-6 py-14 text-center">
+              <p className="text-lg font-semibold text-slate-800">No accepted requests yet</p>
+              <p className="mt-2 text-sm text-slate-500">When you accept a request, contact details will appear here.</p>
+            </div>
+          )}
+        </main>
+      </div>
+    );
 }

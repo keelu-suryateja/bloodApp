@@ -1,0 +1,8 @@
+-- AlterTable
+ALTER TABLE "Post" ADD COLUMN "location" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Post" ALTER COLUMN "location" DROP DEFAULT;
+
+-- AlterTable
+ALTER TABLE "User" ADD COLUMN     "available" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN     "location" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "User" ALTER COLUMN "location" DROP DEFAULT;

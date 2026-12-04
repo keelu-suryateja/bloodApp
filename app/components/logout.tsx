@@ -17,8 +17,12 @@ export  default  function LogoutButton(){
         toast.error("Try later");
        }
     }
-    return (<>
-        <Toaster></Toaster>
-     <div onClick={logout} className="bg-gray-900 p-4 shadow-lg rounded-xl  mt-4 transition duration:400 hover:bg-red-500 hover:shadow-lg hover:scale-110"><button className="w-full text-white  ">Logout</button></div>
-    </>);
+    return (
+      <>
+        <Toaster />
+        <button type="button" onClick={logout} className="secondary-action w-full border-rose-100 text-rose-700 hover:bg-rose-50">
+          Sign out
+        </button>
+      </>
+    );
 }

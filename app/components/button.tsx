@@ -11,12 +11,14 @@ import { useRouter } from "next/navigation"
         else
         router.push("/alerts")
     }
-    return <>
-    <button  onClick={requestpage} className=" hidden lg:block align-middle bg-neutral-100 w-34 text-black rounded-lg bg-white text-black px-5 py-2 rounded-xl font-medium
-            hover:bg-red-500 hover:text-white
-            hover:scale-110 hover:shadow-lg
-            transition duration-300">{props}</button>
-     
-    </>
+    return (
+        <button
+            type="button"
+            onClick={requestpage}
+            className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-slate-900 focus-visible:outline-white"
+        >
+            {props}
+        </button>
+    );
 
  }
