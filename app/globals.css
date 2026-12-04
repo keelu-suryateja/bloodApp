@@ -66,6 +66,17 @@ input:focus-visible {
   content: "";
 }
 
+@media (max-width: 63.99rem) {
+  .site-header {
+    z-index: 20;
+    overflow: visible;
+  }
+
+  .site-header::after {
+    display: none;
+  }
+}
+
 .home-hero {
   background:
     radial-gradient(ellipse at 79% 34%, rgba(166, 65, 92, 0.22), transparent 34%),
